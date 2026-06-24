@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CineMax Real-Time Booking</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 30px;
+            margin: 0;
+            text-align: center;
+        }
+        .screen {
+            width: 70%;
+            height: 20px;
+            background: #e2e8f0;
+            margin: 10px auto 40px auto;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+            color: #475569;
+            font-size: 11px;
+            padding-top: 4px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(8, 45px);
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .seat {
+            width: 45px;
+            height: 40px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .Available {
+            background: #10b981;
+            border-color: #059669;
+            color: white;
+        }
+        .Booked {
+            background: #ef4444;
+            border-color: #dc2626;
+            color: white;
+            animation: pop 0.3s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        button {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #0ea5e9;
+            transform: scale(1.02);
+        }
+        .layout {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+        .panel {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            text-align: left;
+        }
+        .logs {
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .TRYING { color: #94a3b8 }
+        .SUCCESS { color: #4ade80; font-weight: bold; }
+        .COLLISION { color: #f87171; }
+    </style>
+</head>
+<body>
+    <h1>🎬 CineMax Booking Dashboard</h1>
+    <p style='color:#94a3b8; margin-bottom:30px;'>Watch custom Java ReentrantLocks handle real-time ticket stampedes</p>
+    
+    <div class="layout">
+        <div class="panel">
+            <h3>Theater Seating Layout</h3>
+            <div class="screen">SCREEN THIS WAY</div>
+            <div id="seatsGrid" class="grid"></div>
+        </div>
+        <div class="panel">
+            <h3>Live Concurrency Transaction Log</h3>
+            <button onclick="fireStampede()">Simulate 30-User Traffic Surge</button>
+            <div id="logs" class="logs" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        function buildGrid() {
+            const grid = document.getElementById('seatsGrid');
+            grid.innerHTML = '';
+            const rows = ['A', 'B', 'C'];
+            rows.forEach(r => {
+                for (let i = 1; i <= 8; i++) {
+                    const id = r + i;
+                    grid.innerHTML += `<div id='seat-${id}' class='seat Available'>${id}</div>`;
+                }
+            });
+        }
+
+        function updateUI() {
+            fetch('/status')
+                .then(res => res.json())
+                .then(data => {
+                    Object.keys(data).forEach(id => {
+                        const el = document.getElementById(`seat-${id}`);
+                        if (el) { el.className = `seat ${data[id]}`; }
+                    });
+                });
+        }
+
+        function fireStampede() {
+            const logDiv = document.getElementById('logs');
+            logDiv.innerHTML = 'Processing high-frequency threads...';
+            
+            fetch('/book')
+                .then(res => res.text())
+                .then(data => {
+                    logDiv.innerHTML = '';
+                    data.trim().split('\n').forEach(line => {
+                        if (!line) return;
+                        const idx = line.indexOf('|');
+                        const type = line.substring(0, idx);
+                        const text = line.substring(idx + 1);
+                        logDiv.innerHTML += `<div class="${type}">${text}</div>`;
+                    });
+                    logDiv.scrollTop = logDiv.scrollHeight;
+                    updateUI();
+                });
+        }
+
+        window.onload = () => {
+            buildGrid();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
