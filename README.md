@@ -1,9 +1,5 @@
 # 🎬 CineMax: High-Traffic Ticket Concurrency Engine
 
----
-**Tags:** `java` `html5` `css3` `javascript-es6` `multithreading` `concurrency` `mutex-lock` `decoupled-architecture` `high-traffic-simulation` `microserver`
----
-
 [![Java Version](https://img.shields.io/badge/Java-11%2B-orange.svg?style=flat-square)](https://www.oracle.com/java/)
 [![Architecture](https://img.shields.io/badge/Architecture-Decoupled_MVC-blue.svg?style=flat-square)]()
 [![Concurrency](https://img.shields.io/badge/Core-java.util.concurrent-red.svg?style=flat-square)]()
@@ -15,7 +11,7 @@ By leveraging **fine-grained structural locking**, the system guarantees **zero 
 
 ---
 
-## 🛠️ System Architecture & Mechanics
+##  System Architecture & Mechanics
 
 This project is built using a modern, production-grade **decoupled architectural style**, keeping data management and visual presentation strictly separated.
 
